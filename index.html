@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILM - O'zbekiston Bilim Platformasi</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        .splash, .login, .home, .detail, .search, .write, .profile { display: none; }
+        .active { display: block; }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 16px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="splash active">Welcome to ILM!</div>
+    <div class="login">
+        <h1>Kirish</h1>
+        <input type="text" placeholder="Foydalanuvchi nomi"><br>
+        <input type="password" placeholder="Parol"><br>
+        <button onclick="showHome()">Kirish</button>
+    </div>
+    <div class="home">
+        <h1>Bosh sahifa</h1>
+        <button onclick="showArticleDetail()">Maqola tafsilotlari</button>
+    </div>
+    <div class="detail">
+        <h1>Maqola tafsilotlari</h1>
+        <p>Bu yerda maqola tafsilotlari bo'ladi...</p>
+    </div>
+    <div class="search">
+        <h1>Qidirish</h1>
+        <input type="text" placeholder="Qidiring..."><br>
+    </div>
+    <div class="write">
+        <h1>Yozish</h1>
+        <textarea placeholder="Maqola yozing..."></textarea><br>
+        <button onclick="showToast()">Yozishni saqlash</button>
+    </div>
+    <div class="profile">
+        <h1>Profil</h1>
+        <p>Foydalanuvchi profili haqidagi ma'lumotlar.</p>
+    </div>
+
+    <script>
+        function showHome() {
+            document.querySelector('.splash').classList.remove('active');
+            document.querySelector('.login').classList.remove('active');
+            document.querySelector('.home').classList.add('active');
+        }
+        function showArticleDetail() {
+            document.querySelector('.home').classList.remove('active');
+            document.querySelector('.detail').classList.add('active');
+        }
+        function showToast() {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerText = 'Maqola saqlandi!';
+            document.body.append(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js');
+            });
+        }
+    </script>
+</body>
+</html>
